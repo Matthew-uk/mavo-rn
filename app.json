@@ -4,18 +4,27 @@
     "slug": "mavo",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/mavo-logo.png",
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "usesNonExemptEncryption": false,
+      "googleMapsApiKey": "AlzaSyCKAaN6XmF5sha2q7M8mqseFMli-qBbZbl",
+      "bundleIdentifier": "com.anonymous.mavo"
     },
     "android": {
+      "config": {
+        "googleMaps": {
+          "apiKey": "AlzaSyCKAaN6XmF5sha2q7M8mqseFMli-qBbZbl"
+        }
+      },
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      }
+        "foregroundImage": "./assets/images/mavo-logo.png",
+        "backgroundColor": "#10B981"
+      },
+      "package": "com.anonymous.mavo"
     },
     "web": {
       "bundler": "metro",
@@ -27,15 +36,38 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/mavo-logo.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#10B981"
         }
-      ]
+      ],
+      [
+        "@rnmapbox/maps",
+        {
+          "RNMapboxMapsDownloadToken": "sk.eyJ1IjoibWF0dGhldy11a2FyaSIsImEiOiJjbTltejBleGMwaHg2Mm9zOXd5bnhvOHo5In0.htkuNmg7i9jKaoSrJ4Bx6w"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Show current location on map."
+        }
+      ],
+      "expo-video",
+      "expo-font",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "5a6c27cf-1c0b-4cd8-8fe5-d5c55c94ad00"
+      }
     }
   }
 }
